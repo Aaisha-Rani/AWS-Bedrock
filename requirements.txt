@@ -1,2 +1,9 @@
 boto3
 awscli
+streamlit
+langchain>=0.2,<0.3
+langchain-community>=0.2,<0.3
+langchain-text-splitters>=0.2,<0.3
+faiss-cpu
+pypdf
+numpy

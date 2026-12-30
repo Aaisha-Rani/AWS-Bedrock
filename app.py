@@ -49,15 +49,15 @@ def get_vector_store(docs):
     )
     vectorstore_faiss.save_local("faiss_index")
 
-def get_claude_llm():
-    ##create the Anthropic Model
+def get_jurassic_llm():
+    ##create the AI21 Jurassic-2 Model
     llm=Bedrock(model_id="ai21.j2-mid-v1",client=bedrock,
                 model_kwargs={'maxTokens':512})
     
     return llm
 
 def get_llama2_llm():
-    ##create the Anthropic Model
+    ##create the Meta Llama 2 Model
     llm=Bedrock(model_id="meta.llama2-70b-chat-v1",client=bedrock,
                 model_kwargs={'max_gen_len':512})
     
@@ -111,10 +111,11 @@ def main():
                 get_vector_store(docs)
                 st.success("Done")
 
-    if st.button("Claude Output"):
+    if st.button("Jurassic-2 Output"):
         with st.spinner("Processing..."):
-            faiss_index = FAISS.load_local("faiss_index", bedrock_embeddings)
-            llm=get_claude_llm()
+            faiss_index = FAISS.load_local("faiss_index", bedrock_embeddings,
+                                           allow_dangerous_deserialization=True)  # index is created locally by this app
+            llm=get_jurassic_llm()
             
             #faiss_index = get_vector_store(docs)
             st.write(get_response_llm(llm,faiss_index,user_question))
@@ -122,7 +123,8 @@ def main():
 
     if st.button("Llama2 Output"):
         with st.spinner("Processing..."):
-            faiss_index = FAISS.load_local("faiss_index", bedrock_embeddings)
+            faiss_index = FAISS.load_local("faiss_index", bedrock_embeddings,
+                                           allow_dangerous_deserialization=True)  # index is created locally by this app
             llm=get_llama2_llm()
             
             #faiss_index = get_vector_store(docs)
